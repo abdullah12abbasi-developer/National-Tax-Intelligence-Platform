@@ -1,0 +1,59 @@
+@import './fonts.css';
+@import './tailwind.css';
+@import './theme.css';
+
+/* Ensure dark ground before React hydrates */
+html, body { background: #060d1a; color: #d8e3f4; }
+
+/* React Flow overrides — keep dark */
+.react-flow__renderer { background: #0a0f1e; }
+.react-flow__controls button {
+  background: #091322;
+  border-color: #162238;
+  color: #5e7799;
+}
+.react-flow__controls button:hover { background: #0c1728; color: #c8d8ef; }
+.react-flow__attribution { display: none; }
+
+/* Recharts tooltip — ensure correct font */
+.recharts-tooltip-wrapper * { font-family: 'Inter', system-ui, sans-serif !important; }
+
+/* Tabs — ensure selected state doesn't use light bg */
+[data-slot="tab-trigger"][data-state="active"] {
+  background: #0f1e35 !important;
+  color: #dce6f5 !important;
+}
+[data-slot="tab-trigger"] { color: #5e7799; }
+[data-slot="tab-trigger"]:hover { color: #a0b4cc; }
+
+/* Select dropdown — dark */
+[data-slot="select-content"] {
+  background: #0c1728 !important;
+  border-color: #162238 !important;
+}
+[data-slot="select-item"]:hover, [data-slot="select-item"]:focus {
+  background: #0f1e35 !important;
+  color: #dce6f5 !important;
+}
+
+/* Progress bar */
+[data-slot="progress-indicator"] { background: #3b7dd8; }
+
+/* Badge */
+[data-slot="badge"] { border-radius: 4px; }
+
+/* Input — dark */
+input, textarea, select {
+  background: #0f1e35 !important;
+  border-color: #162238 !important;
+  color: #d8e3f4 !important;
+}
+input::placeholder, textarea::placeholder { color: #3a5070 !important; }
+input:focus, textarea:focus { border-color: #3b7dd8 !important; outline: none !important; }
+
+/* Dialog */
+[data-slot="dialog-overlay"] { background: rgba(6, 13, 26, 0.85) !important; }
+[data-slot="dialog-content"] {
+  background: #0c1728 !important;
+  border-color: #162238 !important;
+}
